@@ -46,6 +46,7 @@ window.SPSS_CONFIG = Object.freeze({
   },
   affiliations:[
     {id:"cases",name:"CASES",path:"assets/logos/cases.png",w:533,h:382,audience:["sport"],status:"review-required",note:"Chartered Association of Sport and Exercise Sciences. Relevant staff only."},
+    {id:"nihr-rss",name:"NIHR Research Support Service - Specialist Centre for Public Health (Newcastle University and Partners)",path:"assets/logos/nihr-rss-public-health.png",w:320,h:107,audience:["all"],status:"approved",note:"Available as an optional signature logo for all School staff. Individuals are responsible for selecting logos relevant to their role or activities."},
     {id:"qaa",name:"QAA UK Quality Assured",path:"assets/logos/qaa.png",w:149,h:77,audience:["all"],status:"review-required",note:"Confirm institutional permission before school-wide use."},
     {id:"people",name:"People & Planet First Class Award (2025/26)",path:"assets/logos/people-and-planet-2025-26.png",w:225,h:132,audience:["all"],status:"approved",note:"Approved University of Bedfordshire First Class award artwork for the 2025/26 University League. Available school-wide; retain the award year."},
     {id:"psa",name:"Professional Standards Authority Accredited Register",path:"assets/logos/psa.png",w:348,h:158,audience:["sport"],status:"restricted",note:"Only where the accredited-register endorsement genuinely applies."},
