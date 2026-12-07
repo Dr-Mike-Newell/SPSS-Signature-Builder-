@@ -39,5 +39,6 @@ assert.match(text, /2 of 2/);
 assert.match(text, /16 minutes/);
 assert.match(text, /self-selected/i);
 assert.match(text, /not staff-population adoption rates/i);
+assert.ok(!text.includes("Criminology / Social Sciences: 1"), "Small portfolio cells must be suppressed in a circulated report");
 assert.ok(!text.includes("Very clear, quick to install"), "Report must not export raw comments");
 console.log("PASS: CSV parsing, conditional validation, counts, denominators, privacy and report");
