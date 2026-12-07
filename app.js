@@ -241,6 +241,8 @@ function download(kind){
  document.body.appendChild(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(object),1000);notice("Downloaded the "+kind+" signature HTML. Open it in a browser and copy the rendered signature into Outlook.");
 }
+let feedbackInviteDismissed=false;
+function showFeedbackNudge(){if(!feedbackInviteDismissed){const el=$("feedbackNudge");if(el)el.hidden=false;}}
 async function copy(kind){
  const invalid=staffValid();if(invalid){notice(invalid,true);return;}
  const html=signature(kind,true),plain=[val("name")+(val("postnominals")?" "+val("postnominals"):""),...plainIdentity(),...plainContact(kind==="compact"),...C.support.map(x=>x.email)].filter(Boolean).join("\n");
@@ -249,6 +251,7 @@ async function copy(kind){
    const item=new ClipboardItem({"text/html":new Blob([fileHtml(kind)],{type:"text/html"}),"text/plain":new Blob([plain],{type:"text/plain"})});
    await navigator.clipboard.write([item]);
    notice((kind==="standard"?"Standard":"Compact reply")+" signature copied. Paste into Outlook's signature editor and test an external email.");
+   if(kind==="standard")showFeedbackNudge();
    return;
   }
   throw new Error("ClipboardItem unavailable");
@@ -261,7 +264,7 @@ async function copy(kind){
    selection.removeAllRanges();selection.addRange(range);
    const ok=document.execCommand("copy");selection.removeAllRanges();
    staging.remove();
-   if(ok){notice("Signature copied using compatibility mode. Test the image links in Outlook.");return;}
+   if(ok){notice("Signature copied using compatibility mode. Test the image links in Outlook.");if(kind==="standard")showFeedbackNudge();return;}
   }catch(err){staging.remove();}
   download(kind);
   notice("Your browser blocked direct copying. An HTML signature has been downloaded as a fallback.",true);
@@ -280,6 +283,7 @@ function start(){
  cats.addEventListener("change",render);
  fields.forEach(id=>$(id).addEventListener("input",()=>{notice("");render();}));
  $("addRole").addEventListener("click",addRole);
+ $("dismissFeedbackNudge")?.addEventListener("click",()=>{feedbackInviteDismissed=true;$("feedbackNudge").hidden=true;});
  $("copyStandard").addEventListener("click",()=>copy("standard"));
  $("copyCompact").addEventListener("click",()=>copy("compact"));
  $("downloadStandard").addEventListener("click",()=>{const warning=staffValid();if(warning){notice(warning,true);return;}download("standard");});
