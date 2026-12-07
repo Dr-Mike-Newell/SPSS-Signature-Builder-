@@ -123,6 +123,8 @@
   }
   function report(s, period) {
     const n = s.rows, installed = s.installed;
+    const represented = Object.entries(s.portfolio).filter(([k, v]) => k !== "prefer_not" && v > 0).length;
+    const smallPortfolioTotal = Object.values(s.portfolio).filter(v => v > 0 && v < 5).reduce((a, b) => a + b, 0);
     return [
       "SIGNATURE STUDIO: STAFF FEEDBACK AND IMPACT EVALUATION",
       period ? "Evaluation period: " + period : "Evaluation period: not specified",
@@ -138,8 +140,10 @@
       ...Object.entries(s.usage).map(([k, v]) => (labels[k] || k) + ": " + v + " / " + n),
       "",
       "SCHOOL AREAS REPRESENTED",
-      ...Object.entries(s.portfolio).map(([k, v]) => (labels[k] || k) + ": " + v),
-      "These are response counts, not staff-population adoption rates.",
+      "Represented School areas: " + represented + " of four named areas (not a staff-population adoption rate).",
+      ...Object.entries(s.portfolio).filter(([, v]) => v >= 5).map(([k, v]) => (labels[k] || k) + ": " + v),
+      ...(smallPortfolioTotal ? ["Smaller categories (fewer than five responses each), combined: " + smallPortfolioTotal] : []),
+      "These are response counts, not staff-population adoption rates. Small groups are suppressed in circulated breakdowns.",
       "",
       "VALUE AND EFFICIENCY",
       ...Object.entries(s.usefulness).map(([k, v]) => (labels[k] || k) + ": " + v),
