@@ -62,7 +62,7 @@ Accepts the complete identifier or a full ORCID profile link; validates the ISO 
 - Approval is still required for applicable programme and institutional accreditation logos, marketing claims and any additional school-wide material.
 - Real desktop/Mac Outlook and external Gmail compatibility checks are recommended. The builder generates HTML tables with inline styles and absolute hosted HTTPS asset URLs, but browser testing does not substitute for Outlook paste and send tests.
 - Web browser clipboard behaviour and images being blocked by recipient mail clients cannot be entirely controlled by the site.
-- Form entries are generated client-side and not stored or transmitted to an application backend; normal remote image requests still occur.
+- Signature-builder personal details remain client-side and are not stored or transmitted to an application backend; normal remote image requests still occur. The separate, optional feedback questionnaire DOES store survey answers in Netlify Forms (no name or staff email requested).
 
 ## Change control
 
@@ -148,3 +148,11 @@ Replaced the low-resolution 160 × 167 JPEG used by the Career Powered Education
 ## Version 4.0
 
 The School-wide staff release removes launch-stage labels and banners from the interface and uses version `4.0` throughout. Approval restrictions on programme-specific logos and review guidance for marketing claims remain. This presentation update does not modify signature HTML, image hosting, Outlook compatibility logic, or server-side password protection.
+
+## Staff feedback and impact evaluation (December 2026)
+
+The optional staff feedback form is at `/feedback.html`, behind the existing password gateway. Colleagues can access it from the main header or a dismissible invitation after copying a signature. Feedback is stored in Netlify Forms under `signature-studio-feedback` and must not be confused with signature-builder personal details, which remain in-browser.
+
+The offline-only analysis tool is `admin/feedback-dashboard.html`; this directory is **not** published by Netlify's build. Export CSV from Netlify Forms, open the admin tool on a trusted computer and import the file to generate aggregate statistics, charts and a draft impact report. Data are not uploaded by the dashboard.
+
+Read `docs/FEEDBACK_ROLLOUT.md` before launch for test-submission verification, privacy approval, retention, staff communication templates and interpretation guidance. Automated browser and calculation checks are in `tests/feedback-*.mjs` and `tests/feedback-core.test.cjs`.
