@@ -6,7 +6,7 @@ const csv = [
   '1.0,installed,psychology,quite,11_20,ease,,"Better Outlook logos",2026-12-04T12:00:00Z',
   '1.0,created,criminology,,,,technical,"Could not copy",2026-12-05T12:00:00Z',
   '1.0,not_used,other,,,,not_needed,,2026-12-05T14:00:00Z',
-  '1.0,installed,sport,very,5_10,appearance,,"Invalid missing field",'
+  '1.0,installed,sport,very,,appearance,,"Invalid missing field",'
 ].join("\r\n");
 const parsed = parseCSV("\uFEFF" + csv);
 assert.equal(parsed.length, 5);
@@ -24,13 +24,13 @@ assert.equal(s.usage.not_used, 1);
 assert.equal(s.barriers.technical, 1);
 assert.equal(s.portfolio.mentalhealth || 0, 0);
 assert.equal(s.trends["2026-12"], 4);
-assert.equal(s.themes["Technical / installation"], 2);
+assert.equal(s.themes["Technical / installation"], 3);
 assert.equal(fraction(1, 4), "25%");
 assert.equal(fraction(0, 0), "not available");
 assert.deepEqual(categorise("Please add another logo"), ["Branding / layout", "Feature requests"]);
 assert.equal(normalise({form_version:"1.0",usage:"installed",portfolio:"sport"}), null);
 assert.equal(normalise({form_version:"1.0",usage:"created",portfolio:"sport",barrier:"technical"}).usage, "created");
-assert.equal(parseCSV('a,b\n"quoted, ""value""",x')[0].a, 'quoted, "value"'.toString());
+assert.equal(parseCSV('usage,portfolio\n"quoted, ""value""",x')[0].usage, 'quoted, "value"'.toString());
 assert.throws(() => parseCSV('usage,portfolio\n"missing'), /Unclosed quotation/);
 assert.throws(() => parseCSV("foo,bar\nx,y"), /required usage and portfolio/);
 const text = report(s, "December 2026");
