@@ -177,3 +177,11 @@ a{color:var(--brand-dark)}
 .feedback-nudge a{color:#0d537e;font-weight:700}
 .feedback-nudge button{flex-shrink:0;cursor:pointer}
 @media(max-width:600px){.feedback-nav{padding:6px 8px;font-size:11px}.feedback-nudge{align-items:flex-start;flex-direction:column}}
+
+
+/* Make the extra navigation link wrap cleanly on narrow mobile screens. */
+@media(max-width:600px){
+ .header-inner{flex-wrap:wrap;gap:8px}
+ .header-brand{flex:1 1 100%;min-width:0}
+ .header-actions{width:100%;justify-content:flex-end}
+}
