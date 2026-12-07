@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Private feedback analysis | Signature Studio</title>
+<link rel="stylesheet" href="feedback-dashboard.css">
+<script defer src="feedback-core.js"></script>
+<script defer src="feedback-dashboard.js"></script>
+</head>
+<body>
+<header><div class="wrap"><span class="eyebrow">SIGNATURE STUDIO / MAINTAINER TOOL</span><h1>Staff feedback and impact analysis</h1><p>Private, offline CSV analysis. Nothing you import is sent anywhere. This admin folder is intentionally excluded from Netlify's published website.</p></div></header>
+<main class="wrap">
+  <section class="panel import">
+    <label for="csvFile">1. Import a CSV export from Netlify Forms</label>
+    <input id="csvFile" type="file" accept=".csv,text/csv">
+    <label for="period">Evaluation period (optional)</label>
+    <input id="period" type="text" maxlength="80" placeholder="e.g. December 2026 to January 2027">
+    <p id="status" role="status" aria-live="polite">No data loaded. Export the <code>signature-studio-feedback</code> form as CSV from Netlify.</p>
+  </section>
+  <div id="dashboard" hidden>
+    <section class="metric-grid" id="metrics" aria-label="Summary indicators"></section>
+    <section class="charts">
+      <div class="panel"><h2>Reported use</h2><div id="usageChart"></div></div>
+      <div class="panel"><h2>Perceived usefulness (installers)</h2><div id="usefulnessChart"></div></div>
+      <div class="panel"><h2>Estimated time saved (installers)</h2><div id="timeChart"></div></div>
+      <div class="panel"><h2>Portfolio coverage</h2><p class="small">Groups with fewer than five responses are combined to avoid exposing small subgroups.</p><div id="portfolioChart"></div></div>
+      <div class="panel"><h2>Barriers to use</h2><div id="barrierChart"></div></div>
+      <div class="panel"><h2>Improvement themes</h2><p class="small">Indicative keyword classification, not a substitute for reviewing feedback.</p><div id="themesChart"></div></div>
+    </section>
+    <section class="panel"><h2>Response trend</h2><div id="trendChart"></div></section>
+    <section class="panel"><h2>Optional written feedback</h2><p class="small">For the maintainer only. Comments are not included in the exported report.</p><ul id="comments"></ul></section>
+    <section class="panel"><div class="report-title"><h2>Impact report</h2><div class="actions"><button id="downloadReport" type="button">Download report (.txt)</button><button id="downloadMetrics" type="button">Export metrics (.csv)</button><button id="printReport" type="button">Print</button></div></div><pre id="reportText"></pre></section>
+    <p class="disclaimer">Interpretation: these responses are self-selected. Do not report response percentages as School-wide adoption rates. Estimated savings are illustrative and self-reported.</p>
+  </div>
+</main>
+</body>
+</html>
