@@ -106,7 +106,10 @@
       ["usable_time_denominator", summary.usableTimeCount],
       ["conservative_estimated_minutes", summary.conservativeMinutes]
     ];
-    for (const [name, items] of [["usage",summary.usage],["portfolio",summary.portfolio],["usefulness",summary.usefulness],["time_saved",summary.time],["benefit",summary.benefits],["barrier",summary.barriers],["theme",summary.themes]]) {
+    const sharedPortfolio = {}, smallPortfolioTotal = Object.values(summary.portfolio).filter(v => v > 0 && v < 5).reduce((a,b) => a+b,0);
+    Object.entries(summary.portfolio).forEach(([k,v]) => { if (v >= 5) sharedPortfolio[k] = v; });
+    if (smallPortfolioTotal) sharedPortfolio.small_groups_combined = smallPortfolioTotal;
+    for (const [name, items] of [["usage",summary.usage],["portfolio",sharedPortfolio],["usefulness",summary.usefulness],["time_saved",summary.time],["benefit",summary.benefits],["barrier",summary.barriers],["theme",summary.themes]]) {
       for (const [key, count] of Object.entries(items)) metrics.push([name + "_" + key.replace(/[^a-zA-Z0-9_]/g,"_"), count]);
     }
     download("signature-studio-metrics.csv", metrics.map(row => row.join(",")).join("\r\n") + "\r\n", "text/csv;charset=utf-8");
