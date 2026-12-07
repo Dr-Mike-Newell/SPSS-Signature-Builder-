@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Share quick feedback about Signature Studio.">
+<title>Staff feedback | Signature Studio</title>
+<link rel="stylesheet" href="feedback.css">
+<script defer src="feedback.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#feedbackTitle">Skip to feedback</a>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand"><img src="assets/logos/university-of-bedfordshire-master.png" alt="University of Bedfordshire" width="162" height="51"><span class="brand-separator" aria-hidden="true"></span><div><span class="eyebrow">School identity toolkit</span><strong>Signature Studio</strong></div></div>
+    <a class="back" href="/">Back to Studio</a>
+  </div>
+</header>
+<main class="feedback-wrap">
+  <section class="feedback-card" aria-labelledby="feedbackTitle">
+    <div class="topline"><span class="eyebrow">HELP SHAPE WHAT COMES NEXT</span><span class="time-estimate">Around 30–45 seconds</span></div>
+    <h1 id="feedbackTitle">Has Signature Studio been useful?</h1>
+    <p class="intro">A few quick answers will help us understand its value across the School and improve it for colleagues. Positive and critical feedback are equally welcome.</p>
+    <form id="feedbackForm" name="signature-studio-feedback" data-netlify="true" netlify-honeypot="bot-field" method="POST" action="/feedback.html">
+      <input type="hidden" name="form-name" value="signature-studio-feedback">
+      <input type="hidden" name="form_version" value="1.0">
+      <p class="honey" aria-hidden="true"><label>Leave this blank <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <fieldset data-question="usage">
+        <legend>1. Have you used Signature Studio?</legend>
+        <div class="choices">
+          <label><input type="radio" name="usage" value="installed" required><span>Yes, I created and installed my signature</span></label>
+          <label><input type="radio" name="usage" value="created"><span>I created one but haven't installed it</span></label>
+          <label><input type="radio" name="usage" value="tried"><span>I tried but couldn't complete it</span></label>
+          <label><input type="radio" name="usage" value="not_used"><span>I haven't used it yet</span></label>
+        </div>
+      </fieldset>
+      <fieldset data-question="portfolio">
+        <legend>2. Which School area do you work in?</legend>
+        <div class="choices short">
+          <label><input type="radio" name="portfolio" value="sport" required><span>Sport</span></label>
+          <label><input type="radio" name="portfolio" value="psychology"><span>Psychology</span></label>
+          <label><input type="radio" name="portfolio" value="criminology"><span>Criminology / Social Sciences</span></label>
+          <label><input type="radio" name="portfolio" value="other"><span>School-wide / Other</span></label>
+          <label><input type="radio" name="portfolio" value="prefer_not"><span>Prefer not to say</span></label>
+        </div>
+      </fieldset>
+      <div id="installedQuestions" hidden>
+        <fieldset>
+          <legend>3. How useful has Signature Studio been?</legend>
+          <div class="choices short">
+            <label><input type="radio" name="usefulness" value="very"><span>Very useful</span></label>
+            <label><input type="radio" name="usefulness" value="quite"><span>Quite useful</span></label>
+            <label><input type="radio" name="usefulness" value="little"><span>A little useful</span></label>
+            <label><input type="radio" name="usefulness" value="not"><span>Not useful</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>4. Roughly how much time did it save you versus doing this manually?</legend>
+          <div class="choices short">
+            <label><input type="radio" name="time_saved" value="none"><span>None</span></label>
+            <label><input type="radio" name="time_saved" value="under_5"><span>Under 5 minutes</span></label>
+            <label><input type="radio" name="time_saved" value="5_10"><span>5–10 minutes</span></label>
+            <label><input type="radio" name="time_saved" value="11_20"><span>11–20 minutes</span></label>
+            <label><input type="radio" name="time_saved" value="over_20"><span>Over 20 minutes</span></label>
+            <label><input type="radio" name="time_saved" value="unsure"><span>Not sure</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>5. What was the biggest benefit?</legend>
+          <div class="choices">
+            <label><input type="radio" name="benefit" value="appearance"><span>Consistent, professional appearance</span></label>
+            <label><input type="radio" name="benefit" value="ease"><span>Easy to create and install</span></label>
+            <label><input type="radio" name="benefit" value="branding"><span>Access to logos and School branding</span></label>
+            <label><input type="radio" name="benefit" value="time"><span>Saving time</span></label>
+            <label><input type="radio" name="benefit" value="none"><span>No particular benefit</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div id="notInstalledQuestions" hidden>
+        <fieldset>
+          <legend>3. What has prevented you from using or installing it?</legend>
+          <div class="choices">
+            <label><input type="radio" name="barrier" value="not_needed"><span>I haven't needed a new signature</span></label>
+            <label><input type="radio" name="barrier" value="unaware"><span>I wasn't aware of the tool</span></label>
+            <label><input type="radio" name="barrier" value="technical"><span>I encountered a technical problem</span></label>
+            <label><input type="radio" name="barrier" value="other"><span>Something else</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="optional">
+        <label for="comment">Anything we could improve? <span>(optional)</span></label>
+        <textarea id="comment" name="comment" rows="2" maxlength="280" placeholder="One sentence is plenty…"></textarea>
+      </div>
+      <button class="submit" type="submit" id="submitFeedback">Send feedback <span aria-hidden="true">→</span></button>
+      <p id="feedbackMessage" class="message" role="status" aria-live="polite"></p>
+    </form>
+    <div id="thanks" class="thanks" hidden role="status" aria-live="polite">
+      <div class="tick" aria-hidden="true">✓</div>
+      <h2>Thank you for your feedback.</h2>
+      <p>Your response will help us improve Signature Studio for colleagues across the School.</p>
+      <a class="back-home" href="/">Return to Signature Studio</a>
+    </div>
+    <details class="privacy">
+      <summary>How will my feedback be used?</summary>
+      <p>Responses are voluntary and used to evaluate Signature Studio and improve it. The form does not request your name or email address. Submissions are stored in the site's Netlify Forms account, accessible to its authorised maintainer, and reported in aggregate. Netlify may process technical and security metadata, so we do not promise complete anonymity. Please avoid including identifying or sensitive information in your comment. Responses will be reviewed and deleted after 12 months, subject to applicable University requirements.</p>
+    </details>
+  </section>
+</main>
+<footer class="site-footer">University of Bedfordshire · School of Sport, Psychology and Social Science · Signature Studio Version 4.0</footer>
+</body>
+</html>

@@ -167,3 +167,21 @@ a{color:var(--brand-dark)}
 .role-entry .remove-role{grid-column:1/-1;justify-self:end;background:none;border:0;color:#a91b30;font-size:12px;padding:3px;text-decoration:underline}
 .add-role-btn{font-size:13px;padding:9px 13px}
 @media(max-width:600px){.additional-roles{padding:13px}.role-entry{grid-template-columns:minmax(0,1fr)}}
+
+
+/* Optional evaluation invitation: never blocks signature creation. */
+.feedback-nav{display:inline-block;color:#18456d;border:1px solid #d6d9dc;border-radius:8px;padding:7px 11px;font-size:12px;text-decoration:none;font-weight:700;white-space:nowrap}
+.feedback-nav:hover,.feedback-nav:focus-visible{border-color:#c8102e;color:#c8102e}
+.feedback-nudge{background:#f4f7fb;border:1px solid #dce7f3;border-radius:10px;margin:14px 0;padding:12px 14px;display:flex;align-items:center;gap:12px;justify-content:space-between;color:#29445f;font-size:13px;line-height:1.5}
+.feedback-nudge[hidden]{display:none}
+.feedback-nudge a{color:#0d537e;font-weight:700}
+.feedback-nudge button{flex-shrink:0;cursor:pointer}
+@media(max-width:600px){.feedback-nav{padding:6px 8px;font-size:11px}.feedback-nudge{align-items:flex-start;flex-direction:column}}
+
+
+/* Make the extra navigation link wrap cleanly on narrow mobile screens. */
+@media(max-width:600px){
+ .header-inner{flex-wrap:wrap;gap:8px}
+ .header-brand{flex:1 1 100%;min-width:0}
+ .header-actions{width:100%;justify-content:flex-end}
+}

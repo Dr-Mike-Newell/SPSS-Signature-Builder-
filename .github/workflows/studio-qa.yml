@@ -31,6 +31,9 @@ jobs:
           sleep 2
           node tests/studio-auth.spec.mjs
           node tests/studio.spec.mjs
+          node tests/feedback-core.test.cjs
+          node tests/feedback-edge.spec.mjs
+          node tests/feedback-ui.spec.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -26,7 +26,7 @@ if(location.hostname.endsWith(".github.io") &&
    <span class="header-divider" aria-hidden="true"></span>
    <div class="header-title"><span>School identity toolkit</span>Signature Studio</div>
   </div>
-  <div class="header-actions"><button id="signOut" type="button" class="sign-out-btn" title="End this session on shared computers">Sign out</button></div>
+  <div class="header-actions"><a href="feedback.html" class="feedback-nav">Give feedback</a><button id="signOut" type="button" class="sign-out-btn" title="End this session on shared computers">Sign out</button></div>
  </div>
 </header>
 <main id="builder" class="main-wrap">
@@ -137,6 +137,7 @@ if(location.hostname.endsWith(".github.io") &&
      <button id="downloadCompact" class="btn-link" type="button">Download reply HTML</button>
     </div>
     <div id="status" role="status" aria-live="polite"></div>
+    <div id="feedbackNudge" class="feedback-nudge" hidden><span>Did this make creating your signature easier? <a href="feedback.html">Share 30 seconds of feedback</a>.</span><button type="button" id="dismissFeedbackNudge" class="btn-link">Not now</button></div>
     <details class="install-help" id="installHelp">
      <summary>How do I add this to Outlook?</summary>
      <ol>
