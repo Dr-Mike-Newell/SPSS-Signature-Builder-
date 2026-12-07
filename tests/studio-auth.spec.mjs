@@ -23,6 +23,13 @@ await check("Application HTML, scripts, styles and other routes require a sessio
   assert.equal(r.headers.get("location"),base+"/access.html");
  }
 });
+await check("Feedback link returns staff to the form after authentication",async()=>{
+ const r=await call("/feedback.html");
+ assert.equal(r.status,302);
+ const target=new URL(r.headers.get("location"));
+ assert.equal(target.pathname,"/access.html");
+ assert.equal(target.searchParams.get("next"),"/feedback.html");
+});
 await check("No hardcoded, fallback, or absent password grants access",async()=>{
  secret=undefined;
  const r=await call("/app.js");
