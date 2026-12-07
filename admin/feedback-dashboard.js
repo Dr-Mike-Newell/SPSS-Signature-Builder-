@@ -52,7 +52,7 @@
     });
     if (small.length) port.small_groups = small.reduce((a, b) => a + b, 0);
     chart("portfolioChart", port, { label: {small_groups:"Areas with <5 responses each"}, omitZero:true });
-    chart("barrierChart", summary.barriers);
+    chart("barrierChart", summary.barriers, {label:{other:"Other reason"}});
     chart("themesChart", summary.themes, { omitZero:true });
     chart("trendChart", Object.fromEntries(Object.entries(summary.trends).sort(([a],[b]) => a.localeCompare(b))), {omitZero:true});
     clear("comments");
