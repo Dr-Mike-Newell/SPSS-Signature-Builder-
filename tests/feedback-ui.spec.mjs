@@ -43,6 +43,7 @@ try {
   await page.route("**/feedback.html", route => route.request().method() === "POST"
     ? route.fulfill({status:503,body:"Server unavailable"}) : route.continue());
   await page.locator("#submitFeedback").click();
+  await page.waitForFunction(() => document.getElementById("feedbackMessage").textContent.includes("could not be saved"));
   assert.match(await page.locator("#feedbackMessage").innerText(), /could not be saved/i);
   assert.equal(await page.locator("#thanks").isVisible(), false);
   console.log("PASS: non-installer routing and failed submission handling");
