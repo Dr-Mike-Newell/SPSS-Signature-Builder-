@@ -61,7 +61,7 @@ footer a{color:#b00e2d}
     cache:"no-store",
     body:new URLSearchParams(new FormData(form)).toString()
    });
-   if(response.ok){form.reset();location.replace("/");return;}
+   if(response.ok){form.reset();const target=new URLSearchParams(location.search).get("next");location.replace(target==="/feedback.html"?target:"/");return;}
    const result=await response.json();
    message.textContent=result.message||"Unable to sign in. Please try again.";
   }catch(_){message.textContent="Connection error. Please try again.";}
