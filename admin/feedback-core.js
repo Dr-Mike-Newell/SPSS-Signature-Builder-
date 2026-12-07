@@ -147,7 +147,7 @@
       "Most frequently selected benefit: " + biggest(s.benefits),
       "",
       "BARRIERS",
-      ...Object.entries(s.barriers).map(([k, v]) => (labels[k] || k) + ": " + v),
+      ...Object.entries(s.barriers).map(([k, v]) => (k === "other" ? "Other reason" : labels[k] || k) + ": " + v),
       "",
       "IMPROVEMENT THEMES (indicative keyword coding)",
       ...Object.entries(s.themes).sort((a, b) => b[1] - a[1]).map(([k, v]) => k + ": " + v),
