@@ -58,6 +58,8 @@ function json(message,status,extraHeaders={}) {
 function unauthenticated(request,unconfigured=false){
  const next=new URL("/access.html",request.url);
  if(unconfigured)next.searchParams.set("setup","required");
+ // Preserve the intended feedback destination after a normal staff sign-in.
+ if(new URL(request.url).pathname==="/feedback.html")next.searchParams.set("next","/feedback.html");
  return Response.redirect(next.href,302);
 }
 export default async function handler(request,context){
