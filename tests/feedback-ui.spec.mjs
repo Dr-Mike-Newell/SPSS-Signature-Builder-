@@ -59,6 +59,15 @@ try {
   assert.ok((await page.locator("#reportText").innerText()).includes("2 valid staff responses"));
   assert.ok((await page.locator("#comments").innerText()).includes("<script>window.hacked=1</script>"));
   assert.equal(await page.evaluate(() => window.hacked || 0), 0, "Comments must render as text, never HTML");
+  await page.unrouteAll();
+  await page.goto("http://127.0.0.1:8765/access.html?next=%2Ffeedback.html");
+  await page.route("**/studio-auth", route => route.request().method() === "POST"
+    ? route.fulfill({status:200,contentType:"application/json",body:'{"message":"Access granted."}'})
+    : route.continue());
+  await page.locator("#password").fill("LocalTestPassword2026!");
+  await page.locator("#enter").click();
+  await page.waitForURL("**/feedback.html");
+  console.log("PASS: direct staff email link returns to feedback after login");
   assert.equal(errors.length, 0, "No unhandled client-side errors: " + errors.join(" | "));
   console.log("PASS: offline CSV dashboard, analysis and safe handling of comment text");
 } finally {
